@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ChatSpace – MERN Real-Time Chat App
 
 A starter one-to-one real-time chat application built with React, Express, MongoDB and Socket.IO.
@@ -47,3 +48,6 @@ Socket.IO event:
 - This is a learning/portfolio starter, not a production-hardened messaging service.
 - For production, use HTTPS, secure token storage (prefer httpOnly cookies), rate limiting, input validation, request logging, stronger account controls, secrets management, and appropriate database/network restrictions.
 - Keep `.env` files out of Git. Never commit real passwords, JWT secrets, or database credentials.
+=======
+# chatapp-project-
+>>>>>>> 8fef1bbfed6f110fbaf10e8052a446550965fb0d
