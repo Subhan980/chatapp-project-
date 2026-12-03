@@ -63,4 +63,6 @@ io.on("connection", socket => {
 
 const port = process.env.PORT || 5000;
 await mongoose.connect(process.env.MONGO_URI);
-server.listen(port, () => console.log(`API and Socket.IO listening on port ${port}`));
+server.listen(port, "0.0.0.0", () => {
+  console.log(`API and Socket.IO listening on port ${port}`);
+});
