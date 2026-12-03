@@ -20,10 +20,10 @@ pipeline {
                     ls -la frontend
 
                     docker build -t subhan1212/chatapp-backend:latest \
-                    -f backend/dockerfile ./backend
+                        -f backend/dockerfile ./backend
 
                     docker build -t subhan1212/chatapp-frontend:latest \
-                    -f frontend/dockerfile ./frontend
+                        -f frontend/dockerfile ./frontend
                 '''
             }
         }
@@ -39,7 +39,7 @@ pipeline {
                 ]) {
                     sh '''
                         echo "$dockerhubPass" | docker login \
-                        -u "$dockerhubUser" --password-stdin
+                            -u "$dockerhubUser" --password-stdin
 
                         docker push subhan1212/chatapp-backend:latest
 
@@ -62,45 +62,3 @@ pipeline {
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
