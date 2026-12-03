@@ -23,29 +23,29 @@ pipeline {
         }
 
         stage('Docker Hub Push') {
-            steps {
-                 withCredentials([
-                    usernamePassword(
-                        crentialsId: 'dockerHub',
-                        usernameVariable: 'dockerhub-creds'
-                        passwordVariable: 'dockerhubPass'
-                        usernameVariable: 'dockerhubUser '
-                        )
-                ]) {
-                    sh '''
-                        echo "$TOKEN" | docker login -u "$USER" --password-stdin
+    steps {
+        withCredentials([
+            usernamePassword(
+                credentialsId: 'dockerHub',
+                usernameVariable: 'dockerhubUser',
+                passwordVariable: 'dockerhubPass'
+            )
+        ]) {
+            sh '''
+                echo "$dockerhubPass" | docker login \
+                -u "$dockerhubUser" --password-stdin
 
-                        docker push subhan1212/chatapp-backend:latest
+                docker push subhan1212/chatapp-backend:latest
 
-                        docker push subhan1212/chatapp-frontend:latest
+                docker push subhan1212/chatapp-frontend:latest
 
-                        docker logout
-                    '''
-                }
-            }
+                docker logout
+            '''
         }
     }
-
+}
+    }
+    
     post {
         success {
             echo 'Build and Push Successful!'
@@ -56,7 +56,6 @@ pipeline {
         }
     }
 }
-
 
 
 
