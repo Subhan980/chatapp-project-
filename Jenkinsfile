@@ -29,26 +29,28 @@ pipeline {
         }
 
         stage('Docker Hub Push') {
-            steps {
-                withCredentials([
-                    usernamePassword(
-                        credentialsId: 'dockerHub',
-                        usernameVariable: 'dockerhubUser',
-                        passwordVariable: 'dockerhubPass'
-                    )
-                ]) {
-                    sh '''
-                        echo "$dockerhubPass" | docker login \
-                            -u "$dockerhubUser" --password-stdin
+           stage('Docker Hub Push') {
+    steps {
+        withCredentials([
+            usernamePassword(
+                credentialsId: 'dockerhub-creds',
+                usernameVariable: 'dockerhubUser',
+                passwordVariable: 'dockerhubPass'
+            )
+        ]) {
+            sh '''
+                echo "$dockerhubPass" | docker login \
+                    -u "$dockerhubUser" --password-stdin
 
-                        docker push subhan1212/chatapp-backend:latest
+                docker push subhan1212/chatapp-backend:latest
 
-                        docker push subhan1212/chatapp-frontend:latest
+                docker push subhan1212/chatapp-frontend:latest
 
-                        docker logout
-                    '''
-                }
-            }
+                docker logout
+            '''
+        }
+    }
+}
         }
     }
 
